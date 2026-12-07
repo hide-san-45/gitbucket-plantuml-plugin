@@ -4,7 +4,7 @@ organization := "com.yotaichino"
 
 version := "1.8.0"
 
-scalaVersion := "2.13.18"
+scalaVersion := "3.10.1"
 gitbucketVersion := "4.48.0"
 
 libraryDependencies ++= Seq(
