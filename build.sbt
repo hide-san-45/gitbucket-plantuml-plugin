@@ -8,7 +8,7 @@ scalaVersion := "2.13.18"
 gitbucketVersion := "4.48.0"
 
 libraryDependencies ++= Seq(
-  "org.scalatest"            %% "scalatest"          % "3.0.8" % "test"
+  "org.scalatest"            %% "scalatest"          % "3.2.20" % "test"
 )
 
 scalacOptions := Seq("-deprecation", "-feature", "-language:postfixOps", "-Ydelambdafy:method", "-target:jvm-17")
