@@ -24,4 +24,20 @@ project/plugins/project/
 .ensime
 .ensime_cache/
 
+# Agent/Skill
+.github/copilot-instructions.md
+.github/agents/
+.github/skills/
+.github/prompts/
+.github/instructions/
+.github/template/
+.plans/
+reviews/
+team/
+steering/
+needs/
+specs/
+docs/
+
+.mcp.json
 /lib
