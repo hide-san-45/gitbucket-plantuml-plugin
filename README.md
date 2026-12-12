@@ -2,6 +2,8 @@ gitbucket-plantuml-plugin [![Build Status](https://travis-ci.org/nus/gitbucket-p
 ========
 A GitBucket plugin that renders [PlantUML](http://plantuml.com/) diagrams.
 
+This project is forked from and extends [nus/gitbucket-plantuml-plugin](https://github.com/nus/gitbucket-plantuml-plugin).
+
 ![screenshot01.png](screenshots/screenshot01.png "screenshot01.png")
 
 Usage
@@ -9,9 +11,10 @@ Usage
 After the plug-in it's installed, just create files with one of the following extensions: ```*.pu```, ```*.puml``` or ```*.plantuml``` that contain the PlantUML specific block:
 ```
 @startuml
-<<you UML code goes here>>
+Alice -> Bob: Hello
 @enduml
 ```
+GitBucket renders the diagram when you view the file in the repository.
 
 Compatibility
 -------------
@@ -37,15 +40,41 @@ Alternatively you can build the plug-in yourself from the sources like it's desc
 Building
 ----
 
-**Prerequisites:** JDK 17 or newer, Scala, and SBT installed and working on your system, e.g. with the help of [SDKMNAN!](http://sdkman.io/) . GitBucket must also run on Java 17 or newer.
+### Version requirements
+
+The project is built and tested with the following versions:
+
+Component | Version | Notes
+:---------|:--------|:-----
+JDK | 17 or newer | GitBucket must also run on Java 17 or newer.
+sbt | 1.9.7 | Pinned in `project/build.properties`.
+Scala | 2.13.18 | Configured in `build.sbt`.
+GitBucket | 4.48.0 | Version used to compile the plugin; see the compatibility table above.
+sbt-gitbucket-plugin | 1.5.0 | Build plugin configured in `project/plugins.sbt`.
+PlantUML | 1.2026.10 | Downloaded by `downloadPlantuml` as `lib/plantuml.jar` and bundled with the plugin.
+ScalaTest | 3.0.8 | Test dependency configured in `build.sbt`.
+
+Install JDK 17 or newer and sbt 1.9.7 before building. The Scala compiler version is selected by the project configuration.
  
-Run the command below in the root directory of the plug-in in order to build it:
+### Build
+
+Run the following command from the plugin repository root to download PlantUML and build the assembly:
 
 ```
 sbt downloadPlantuml assembly
 ```
 
 The plugin is built at `target/scala-2.13/gitbucket-plantuml-plugin-assembly-x.y.z.jar` and it should be copied to ```$GITBUCKET_HOME/plugins/``` directory.
+
+### Test
+
+Run the unit tests from the plugin repository root:
+
+```
+sbt downloadPlantuml test
+```
+
+Test reports are written to `target/test-reports/`.
 
 
 License

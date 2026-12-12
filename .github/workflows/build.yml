@@ -14,32 +14,40 @@ jobs:
       matrix:
         java: [17]
     steps:
-    - uses: actions/checkout@v4
-    - name: Cache
-      uses: actions/cache@v4
-      env:
-        cache-name: cache-sbt-libs
-      with:
-        path: |
-          ~/.ivy2/cache
-          ~/.sbt
-          ~/.coursier
-        key: build-${{ env.cache-name }}-${{ hashFiles('build.sbt') }}    
-    - name: Set up JDK
-      uses: actions/setup-java@v4
-      with:
-        distribution: temurin
-        java-version: ${{ matrix.java }}
-    - name: Set up sbt
-      uses: sbt/setup-sbt@v1
-    - name: Download PlantUML
-      run: sbt downloadPlantuml
-    - name: Test
-      run: sbt test
-    - name: Assembly
-      run: sbt assembly
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: gitbucket-plantuml-plugin-java${{ matrix.java }}-${{ github.sha }}
-        path: ./target/scala-2.13/*.jar
+      - uses: actions/checkout@v4
+      - name: Cache
+        uses: actions/cache@v4
+        env:
+          cache-name: cache-sbt-libs
+        with:
+          path: |
+            ~/.ivy2/cache
+            ~/.sbt
+            ~/.coursier
+            ~/.cache/coursier
+          key: build-${{ env.cache-name }}-${{ runner.os }}-${{ hashFiles('build.sbt', 'project/build.properties', 'project/*.sbt') }}
+          restore-keys: |
+            build-${{ env.cache-name }}-${{ runner.os }}-
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Set up sbt
+        uses: sbt/setup-sbt@v1
+      - name: Download PlantUML
+        run: |
+          for i in 1 2 3; do
+            sbt downloadPlantuml && break
+            echo "Retry $i after 15s..."
+            sleep 15
+          done
+      - name: Test
+        run: sbt test
+      - name: Assembly
+        run: sbt assembly
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitbucket-plantuml-plugin-java${{ matrix.java }}-${{ github.sha }}
+          path: ./target/scala-2.13/*.jar
